@@ -47,6 +47,7 @@ class LoginWindow:
     def __init__(self, config, profile):
         self.config, self.profile = config, profile
         self.started = time.time()
+        self._seen = None
         profile.mkdir(parents=True, exist_ok=True)
         # Start login with ordinary browser preferences, not Selenium's user.js.
         (profile / "user.js").write_text(
@@ -72,14 +73,40 @@ class LoginWindow:
         cookies = self.profile / "cookies.sqlite"
         if not database.is_file() or not cookies.is_file():
             return None
+        if WINDOWS:
+            return self._read_channel(database, cookies)
+        # On POSIX Firefox holds these databases in exclusive locking mode, so read a
+        # disposable copy (with its WAL), and only when Firefox has written since.
+        state = tuple((path.stat().st_mtime_ns, path.stat().st_size) if path.is_file() else None
+                      for path in (database, cookies, database.with_name(database.name + "-wal"),
+                                   cookies.with_name(cookies.name + "-wal")))
+        if self._seen and self._seen[0] == state:
+            return self._seen[1]
+        folder = Path(tempfile.mkdtemp(prefix="login_snapshot_", dir=self.config.path("work")))
         try:
-            with closing(sqlite3.connect(cookies.as_uri() + "?mode=ro", uri=True, timeout=.2)) as db:
+            for source in (database, cookies):
+                for path in (source, source.with_name(source.name + "-wal")):
+                    if path.is_file():
+                        shutil.copyfile(path, folder / path.name)
+            channel = self._read_channel(folder / database.name, folder / cookies.name, snapshot=True)
+        except OSError:
+            return None  # A file rotated while copying; the next poll retries.
+        finally:
+            shutil.rmtree(folder, ignore_errors=True)
+        self._seen = (state, channel)
+        return channel
+
+    def _read_channel(self, database, cookies, *, snapshot=False):
+        # A snapshot is DUTY's own copy; opening it writable lets SQLite apply its WAL.
+        suffix = "" if snapshot else "?mode=ro"
+        try:
+            with closing(sqlite3.connect(cookies.as_uri() + suffix, uri=True, timeout=.2)) as db:
                 row = db.execute("SELECT 1 FROM moz_cookies WHERE host IN ('.youtube.com','youtube.com') "
                                  "AND name IN ('SAPISID','__Secure-3PAPISID','__Secure-1PAPISID') "
                                  "AND expiry > ? LIMIT 1", (int(time.time()),)).fetchone()
             if not row:
                 return None
-            with closing(sqlite3.connect(database.as_uri() + "?mode=ro", uri=True, timeout=.2)) as db:
+            with closing(sqlite3.connect(database.as_uri() + suffix, uri=True, timeout=.2)) as db:
                 rows = db.execute("SELECT url FROM moz_places WHERE url LIKE 'https://studio.youtube.com/channel/%' "
                                   "AND last_visit_date >= ? ORDER BY last_visit_date DESC LIMIT 5",
                                   (int(self.started * 1_000_000),)).fetchall()
