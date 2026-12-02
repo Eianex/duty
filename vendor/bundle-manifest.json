@@ -101,8 +101,8 @@
     },
     {
       "name": "yt-dlp",
-      "version": "2026.8.19",
-      "provenance": "https://pypi.org/project/yt-dlp/2026.8.19/"
+      "version": "2026.11.23",
+      "provenance": "https://pypi.org/project/yt-dlp/2026.11.23/"
     },
     {
       "name": "PySide6",
@@ -130,8 +130,8 @@
     "source": "https://github.com/Brainicism/bgutil-ytdlp-pot-provider",
     "dependency_lock": "local/provider/server/node_modules/.package-lock.json"
   },
-  "file_count": 11004,
-  "total_bytes": 1438639582,
+  "file_count": 11001,
+  "total_bytes": 1438595991,
   "files": [
     {
       "path": "local/provider/server/.gitattributes",
@@ -48310,8 +48310,8 @@
     },
     {
       "path": "local/runtime/python/Lib/site-packages/share/doc/yt_dlp/README.txt",
-      "size": 167743,
-      "sha256": "abdddd94e241d5f81436b4875d7efb7de4a4d13e78864f0af81a3c1d32d24b5f"
+      "size": 165877,
+      "sha256": "9cea04fff813972084bfeb22ee46e7cb70de929042813376c6e6c441b1f5a33b"
     },
     {
       "path": "local/runtime/python/Lib/site-packages/share/fish/vendor_completions.d/yt-dlp.fish",
@@ -48320,8 +48320,8 @@
     },
     {
       "path": "local/runtime/python/Lib/site-packages/share/man/man1/yt-dlp.1",
-      "size": 162203,
-      "sha256": "5e7e05d3a37b8d9826e324b803ce1fd5ee71d99665d4f03a5ba295fec7e47edc"
+      "size": 166173,
+      "sha256": "4650acbff41fc8ffbb7622258e8d3b3c01d6e956ab549fe59f48517263b050f5"
     },
     {
       "path": "local/runtime/python/Lib/site-packages/share/zsh/site-functions/_yt-dlp",
@@ -48774,49 +48774,49 @@
       "sha256": "7ce5f4fdf6a8cc6d8fee25688d0a04d666f277078dc93726fa15c47c5ad3b4b2"
     },
     {
-      "path": "local/runtime/python/Lib/site-packages/yt_dlp-2026.8.19.dist-info/INSTALLER",
-      "size": 4,
-      "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508"
+      "path": "local/runtime/python/Lib/site-packages/yt_dlp-2026.11.23.dist-info/INSTALLER",
+      "size": 2,
+      "sha256": "e6184ce10e266134fdcfa401e8f1a95005bcd4f18d16b62b757323e2833fe9a9"
     },
     {
-      "path": "local/runtime/python/Lib/site-packages/yt_dlp-2026.8.19.dist-info/METADATA",
-      "size": 183660,
-      "sha256": "a8b41b48f428178f38d8f780fcc9ef047cf1f66d0674bfb0215d6cee283847c4"
+      "path": "local/runtime/python/Lib/site-packages/yt_dlp-2026.11.23.dist-info/METADATA",
+      "size": 183463,
+      "sha256": "a9b11ba7336b5ef61f48073b89caae899a1d6146f0ffe73b0609e93f79469e73"
     },
     {
-      "path": "local/runtime/python/Lib/site-packages/yt_dlp-2026.8.19.dist-info/RECORD",
-      "size": 150912,
-      "sha256": "2e357604062a6e5dea077ecc85a1ebdafdf78807eadb17565fa1972b7df64d0a"
+      "path": "local/runtime/python/Lib/site-packages/yt_dlp-2026.11.23.dist-info/RECORD",
+      "size": 90131,
+      "sha256": "5346634587f9b1f261920e8c38d219547e8a426f9bdadaeae9eb0d584262c508"
     },
     {
-      "path": "local/runtime/python/Lib/site-packages/yt_dlp-2026.8.19.dist-info/REQUESTED",
+      "path": "local/runtime/python/Lib/site-packages/yt_dlp-2026.11.23.dist-info/REQUESTED",
       "size": 0,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
-      "path": "local/runtime/python/Lib/site-packages/yt_dlp-2026.8.19.dist-info/WHEEL",
+      "path": "local/runtime/python/Lib/site-packages/yt_dlp-2026.11.23.dist-info/WHEEL",
       "size": 87,
-      "sha256": "ccec20e2307acd7da453dd7437e70c6b08e2bc3ead3bc3445af135da37b56d59"
+      "sha256": "da266b2640c891e0e1d24f528a428ca85b913feb9aea66f822bd40b04478044c"
     },
     {
-      "path": "local/runtime/python/Lib/site-packages/yt_dlp-2026.8.19.dist-info/entry_points.txt",
+      "path": "local/runtime/python/Lib/site-packages/yt_dlp-2026.11.23.dist-info/entry_points.txt",
       "size": 103,
       "sha256": "bd67deb6fcd88192300df316e818c27b40b2e299936445d1373c4091f6254490"
     },
     {
-      "path": "local/runtime/python/Lib/site-packages/yt_dlp-2026.8.19.dist-info/licenses/LICENSE",
+      "path": "local/runtime/python/Lib/site-packages/yt_dlp-2026.11.23.dist-info/licenses/LICENSE",
       "size": 1211,
       "sha256": "7e12e5df4bae12cb21581ba157ced20e1986a0508dd10d0e8a4ab9a4cf94e85c"
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/YoutubeDL.py",
-      "size": 219166,
-      "sha256": "0b794672aab077ec7951fd3824ac69a14950c400e9f1a1cfce402b4cafc41df2"
+      "size": 218917,
+      "sha256": "1e6e127e8b03e987dfe81dc83e8de1217145339280e043feb867de168aef3e21"
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/__init__.py",
       "size": 47928,
-      "sha256": "aa2c9cf5a6f2e1d97efb6ee13ddce83cacce4bef7d6bdc15e5b5f53af90bb902"
+      "sha256": "17a973557d2add12472b1b2b045d9d29db8ead6b16908c3f2888df04515790df"
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/__main__.py",
@@ -48835,8 +48835,8 @@
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/aes.py",
-      "size": 22033,
-      "sha256": "394dadee81db68a4884fe7af73be6f539f172b6d1beb0aa026f3651bf7e88acd"
+      "size": 21937,
+      "sha256": "348b7e01eeaabbedb3f6c13cea85da760f53bf25661ad47e51c3799c6ef201c1"
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/cache.py",
@@ -48845,8 +48845,8 @@
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/compat/__init__.py",
-      "size": 2323,
-      "sha256": "ef821085d1592804eb9865a83d2ca6206fb345f6cb2ae0579fbd2aea1ecefff0"
+      "size": 2276,
+      "sha256": "72bc1c92df435d08531b507edd5ad6ddf3ed7d630d409879f0370d695f3807f3"
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/compat/_deprecated.py",
@@ -48874,19 +48874,9 @@
       "sha256": "560eab5169657b2800777bca44061dd5b9738a3642c4d4760f94d6cf6c242117"
     },
     {
-      "path": "local/runtime/python/Lib/site-packages/yt_dlp/compat/urllib/__init__.py",
-      "size": 229,
-      "sha256": "c0a92f83bcf5202c18aadc69f98f0008f60abd3008bffcb99c93268c861ba8fb"
-    },
-    {
-      "path": "local/runtime/python/Lib/site-packages/yt_dlp/compat/urllib/request.py",
-      "size": 1481,
-      "sha256": "c4d713ca52900cdc0d4d7faa59f6e083c8fb183b2e2c045868f3611636ef97a8"
-    },
-    {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/cookies.py",
-      "size": 59010,
-      "sha256": "baf3b9af355b436d4da1c03d88a93349d88833e6d452b255dd4db93d953b2d21"
+      "size": 59001,
+      "sha256": "ac2507541c20f4944dd9af0990e3ffee093cb3223c17a3e2cb928fd198ef2000"
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/dependencies/Cryptodome.py",
@@ -48920,8 +48910,8 @@
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/downloader/external.py",
-      "size": 25032,
-      "sha256": "3577991e61d3e4055eb534af7b9b7ae00e2a2d308a3944fe8caf0c2e4391e11c"
+      "size": 25033,
+      "sha256": "b66b51ea0236ff7c657d210dadb7e211a39b9a9b8cbfd82c1b5ce549158b314f"
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/downloader/f4m.py",
@@ -48935,8 +48925,8 @@
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/downloader/fragment.py",
-      "size": 21694,
-      "sha256": "18c6fc7ab7522f5f5e81b9aaabfee32dd0ffebc386213fd7a457d95a33991b53"
+      "size": 21675,
+      "sha256": "3f48cd2fb5a8fa479084c9422c9c7ea51dc6186fd911c5fcbded3114a3e90a29"
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/downloader/hls.py",
@@ -48950,8 +48940,8 @@
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/downloader/ism.py",
-      "size": 11630,
-      "sha256": "655ee81888b2a72cbf4a69e3b52969fecd9ced1332f08ea6527e76477231f0b0"
+      "size": 11621,
+      "sha256": "cb3438948b0f045ca79df72aa4dc99857c2341dbb2bb272a721becad1d4ae0e7"
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/downloader/mhtml.py",
@@ -48990,8 +48980,8 @@
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/_extractors.py",
-      "size": 50985,
-      "sha256": "2cf56d3d0a5ba5c38ccfcb84bae3009f0a9a4ca878a444a299b158fbc01a2e59"
+      "size": 50946,
+      "sha256": "b065d863ccac88e30581b2cc30591bfd5f7461a6157faba4b9b47d080e8a7b9b"
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/abc.py",
@@ -49010,8 +49000,8 @@
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/abematv.py",
-      "size": 19983,
-      "sha256": "543bd3a45850afa77c2646f700707cfdda807972ff7055b61de6ffa6aba7ff9c"
+      "size": 19976,
+      "sha256": "894dc28e4191fbb24e5c9b4c70a453ec04c9d000f09aa60f117e9479dc5f7a6f"
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/academicearth.py",
@@ -49030,8 +49020,8 @@
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/adn.py",
-      "size": 13983,
-      "sha256": "c37b8b6ca522b136a885c079c1f893c1913789f8d87b8aa61899017c536e34ac"
+      "size": 14053,
+      "sha256": "00ba30ddf95a1897764f7dbcb9818e4a075743553c218285463a613b6fbcf201"
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/adobeconnect.py",
@@ -49195,8 +49185,8 @@
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/applepodcasts.py",
-      "size": 6943,
-      "sha256": "eda0229e0c13a576606622e3c0e28c7c5de3ce066d56b734802d9ab21caf330a"
+      "size": 6965,
+      "sha256": "d7b29bd6911d483a0380e69db5378ef1f4b6e6bc1ac74eaf72a0d310bf07dbbf"
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/archiveorg.py",
@@ -49225,8 +49215,8 @@
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/arte.py",
-      "size": 17133,
-      "sha256": "9786ac4031e5a6a3f1ab1d6977766d3ef3fa7e10a7b758aac38d317fa937fcb3"
+      "size": 17139,
+      "sha256": "d1c788a0f83066c76b8de4956c3e4887c64025a1c106641cadc522e704b4039b"
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/asobichannel.py",
@@ -49275,8 +49265,8 @@
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/aws.py",
-      "size": 3062,
-      "sha256": "29447df6fdca6d3cc433239c87456d3c839b653d5b1c10df1ebb168b1965390e"
+      "size": 3053,
+      "sha256": "8dd4e17aa580fbe1c9ff532dc6db77e480127edcf933214e4ce9224e8da5a395"
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/azmedien.py",
@@ -49295,8 +49285,8 @@
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/bandcamp.py",
-      "size": 21980,
-      "sha256": "a0945e503b425b28fe77baa1895d0d5c0db0955f4ed5ceb6b95ae72766965080"
+      "size": 22802,
+      "sha256": "0bca5741aa6b6010b2ca89f6ad764eed95eee32b81e5bf5c62c1b0dc0e6a5074"
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/bandlab.py",
@@ -49730,8 +49720,8 @@
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/common.py",
-      "size": 203923,
-      "sha256": "651a1675e8aa8ddef8766f1560270278adbb9a88a65df75a31d68a60d3b7c361"
+      "size": 203615,
+      "sha256": "2af848c92490fdb5867a884db5886ef791c3fa3b36bc62d10e83aa58fe72a000"
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/commonmistakes.py",
@@ -49985,8 +49975,8 @@
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/drtv.py",
-      "size": 15887,
-      "sha256": "1a00f8a27a8b5c0b95e4679ad4e1b8bbbd74303550d527629c5611c7ef255371"
+      "size": 16091,
+      "sha256": "8e08432cfc4900d0de7d9d4c41b445b8c81b23b194f80cfd13b303b97736cc7b"
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/dtube.py",
@@ -50000,8 +49990,8 @@
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/duoplay.py",
-      "size": 5437,
-      "sha256": "a33ab85b68d76ce6ba9edf653501a2be2cfc6caddfa541d42feae78b46442144"
+      "size": 5908,
+      "sha256": "1c18bc5b85d06308ca1c805af049a79e01e49d11f4cd46b23e45f3c9e8f9f787"
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/dvtv.py",
@@ -50145,8 +50135,8 @@
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/facebook.py",
-      "size": 55535,
-      "sha256": "3b0edf40d895b70bb572ded06bf35298187d6484670c56dbf0bfa39ff90ad2a6"
+      "size": 56742,
+      "sha256": "2539d1a1481d38ef72a8a59d3906f22e779c1f97f3893cb3d5c46ac48b1e21d2"
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/fancode.py",
@@ -50415,8 +50405,8 @@
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/globalplayer.py",
-      "size": 9448,
-      "sha256": "bd173f14ec3aaa032e3b08ec1057227cf97b39edee8ded24b4b859bbe0b08919"
+      "size": 9065,
+      "sha256": "6c26e9b1da748b6f23eecaf062c7c5add295ea2fecabf77a1fa17fdf30bfeae9"
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/globo.py",
@@ -50435,8 +50425,8 @@
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/go.py",
-      "size": 15529,
-      "sha256": "f6dd8e584fd33a3412854fc0288513e21e8079071e77bd97031d2a1635b1c917"
+      "size": 15607,
+      "sha256": "23195ba6a1318e1782c92e4f6ca9022f2f90e928843b39fb1e557ff811b89791"
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/godresource.py",
@@ -50460,8 +50450,8 @@
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/googledrive.py",
-      "size": 13549,
-      "sha256": "eab7f09b822c3adac19f9a65ac60c70a1f3a8ef2d6aac41a82ac3315aacd055b"
+      "size": 13459,
+      "sha256": "79891e046443ca05c02fe73516e7a3e658584f372d54a96dfad6ec0c908e91c5"
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/googlesearch.py",
@@ -50470,8 +50460,8 @@
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/goplay.py",
-      "size": 17450,
-      "sha256": "02a046e984285ef2c46171049988d3232e530ab0c6b2c18655f4880e9d6c961a"
+      "size": 17441,
+      "sha256": "8d427425463ff3ad47aee0cd26dfc9279754c3fefcff5cb993702114ccaf60d6"
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/gopro.py",
@@ -50725,8 +50715,8 @@
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/itv.py",
-      "size": 10784,
-      "sha256": "e945b9fcbecfb0bbf2e59f7e0e7a56db8cbc8b90a0e8b6438bb5663ef045b46b"
+      "size": 10772,
+      "sha256": "bc1927203fe4d619979af9fac1c18b9fd93c4236d7854e39703eab4da065530e"
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/ivi.py",
@@ -50840,8 +50830,8 @@
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/kick.py",
-      "size": 10531,
-      "sha256": "d1b3a8f7f5e45dc50c18a87ee4c3b5022092b0a20acbed63d62db1aaf74320ac"
+      "size": 18795,
+      "sha256": "3555219bdca0a9affd6afd45186676847db6b1ec9f030bc8f9cd0b97830715ab"
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/kicker.py",
@@ -50900,8 +50890,8 @@
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/la7.py",
-      "size": 9435,
-      "sha256": "1928432eed4dd2b4b56d8e2e222524ce74e1be7ee0362c2d4a09a1ed1b3bb74f"
+      "size": 11068,
+      "sha256": "bd401c21efb6a85d33897d28ed1795c56ddae351320a5cfb5a5680707523d760"
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/laracasts.py",
@@ -50920,8 +50910,8 @@
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/lazy_extractors.py",
-      "size": 781202,
-      "sha256": "fe23dc78bc97d5a70cb8fe1fbcbf9afdd20f42bd2620ae84685652c040993715"
+      "size": 781542,
+      "sha256": "5bb2e2611021201fe2e0e1ccbd8f435844380626d6ebcc3abeff884161439d16"
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/lbry.py",
@@ -51505,8 +51495,8 @@
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/niconico.py",
-      "size": 44089,
-      "sha256": "d3ae7c823befcad9437c9d729e17e54e8a2488cc6709f3edfdfd3dc901f7cf4e"
+      "size": 47815,
+      "sha256": "9a31000cb9e2fe67a17bc59b592d3d91fa3a82bfc5113bd43cb139fd9e162048"
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/niconicochannelplus.py",
@@ -51680,8 +51670,8 @@
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/odnoklassniki.py",
-      "size": 17114,
-      "sha256": "3922a9fb0659f83473343e12121404bbe239864787294d441aafd46878232d39"
+      "size": 14366,
+      "sha256": "3c153039df68688c02b9b51af6247b415967a3144e341296bfca44c787ddb819"
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/oftv.py",
@@ -51750,8 +51740,8 @@
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/openrec.py",
-      "size": 28582,
-      "sha256": "ca9b4a3c36145f25f218a5f45e513b4604633820bc55f0066d70b65e7fa45a4a"
+      "size": 28573,
+      "sha256": "0ce4ec92a4c34b446c70a18dc34dd22796400f93dba74d02fb9dc898366c71f3"
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/orf.py",
@@ -51785,8 +51775,8 @@
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/panopto.py",
-      "size": 25723,
-      "sha256": "46f057e5612308097bd6fdbcfa044d484587bf768002b4f8fe45555277b52d79"
+      "size": 25714,
+      "sha256": "09b21e921f01f3b2727de9b9d2756c4a869b54667ec93dbd121c35cdaac0689b"
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/parler.py",
@@ -51842,11 +51832,6 @@
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/performgroup.py",
       "size": 3179,
       "sha256": "35b4d514195957595dcc5f9b498e2c5d698b8ed3a1eb5ffa462a2f95b786e20d"
-    },
-    {
-      "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/periscope.py",
-      "size": 6977,
-      "sha256": "80737b50283faa9d87341107665d1ff484c34cde1b70fb09821939a0bd10fb78"
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/pgatour.py",
@@ -52370,8 +52355,8 @@
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/screenrec.py",
-      "size": 1171,
-      "sha256": "ec40985ce291d645d0d603b0039d824004a0a50deb3ef3b39bebf60c4f0ceadb"
+      "size": 3005,
+      "sha256": "fcc8feaf01727bf949147ec854c1389c4f7eda8638957dd09a77c016520ccbff"
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/scrippsnetworks.py",
@@ -52405,8 +52390,8 @@
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/servus.py",
-      "size": 5793,
-      "sha256": "d5a999d1c158a40e060cd4cf52726f28dca872e2465fb1207aa881be76b6af82"
+      "size": 5875,
+      "sha256": "8547d3c012b7d6814582ec9a07c691576ce34d98a5239474733dcfad4e8b28aa"
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/sevenplus.py",
@@ -52445,8 +52430,8 @@
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/showroomlive.py",
-      "size": 5114,
-      "sha256": "7f5fea16a8703bb7a723544ced2d5ea86daadc13e84bdceac855c392c98ac9a7"
+      "size": 4991,
+      "sha256": "0f7217d03582177c758fb735c94c86155bab200595cd4874535a9349cbdb5417"
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/sibnet.py",
@@ -52530,8 +52515,8 @@
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/sonyliv.py",
-      "size": 10708,
-      "sha256": "c6c2b2706635d4f08ee44860788d8086f3c2f6e16aa2502dcf3dd2ddd7f54b2c"
+      "size": 10690,
+      "sha256": "f7f5fa81de17b42edbf64c3f9e82530616c18030b86bed7490b85260ce61b9c2"
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/soundcloud.py",
@@ -52745,8 +52730,8 @@
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/ted.py",
-      "size": 10454,
-      "sha256": "69610374cec6ad314c7602fc27b22f5877e6d6eb7ba300b76001ded1b2674df2"
+      "size": 10441,
+      "sha256": "35c4d74a5946c8abe06946587094a01b8bbc77b62ef72e609d69ca6ccc6eaa80"
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/tele13.py",
@@ -52820,8 +52805,8 @@
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/tenplay.py",
-      "size": 13682,
-      "sha256": "21e7eee946abadb210034dd6deb772da5095fa6492cbe30245191100d5b335f0"
+      "size": 13673,
+      "sha256": "2ad2b21ee1794246a3e1dd5de18567573211fe119d0be786734fd482c328047f"
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/testurl.py",
@@ -52840,8 +52825,8 @@
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/thechosen.py",
-      "size": 4468,
-      "sha256": "5d4a83d11d452f97c1e9267b2ccd026ecaa3a14f44c61eee6fa6e14537bab4f0"
+      "size": 4947,
+      "sha256": "472e5f052141ae8daff7b6c67829232f5c0cf737c47de089f9f4c716d8455f2e"
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/theguardian.py",
@@ -52990,8 +52975,8 @@
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/tubitv.py",
-      "size": 8771,
-      "sha256": "05d8b3855fb595fd10f69837ecaa470bf62e984d940574b5b22fe67cbb856fca"
+      "size": 8547,
+      "sha256": "0a7a23ad52be739a1361203fcf8cf44308391e57cc4fd707e4bca7881440cf8e"
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/tumblr.py",
@@ -53060,8 +53045,8 @@
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/tver.py",
-      "size": 16606,
-      "sha256": "189e9258dcb69e741f939b7097ac54210e0f18090523d5f9c423cb4ced5dde25"
+      "size": 16597,
+      "sha256": "1a44a772a755dc37de4a1abc99c330e4b4c3e9c27198456730881f0a13ffae36"
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/tvigle.py",
@@ -53131,12 +53116,12 @@
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/twitch.py",
       "size": 47544,
-      "sha256": "0bf7ff17d3f642ff2a3c9d51ce02c65a9fc00e6bf5f3508897cb67a795b3499e"
+      "sha256": "e4561902e6958d9feb6a4166b5c6d6cb2f7be0b453bc4c5958a2c656cf697d77"
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/twitter.py",
-      "size": 78255,
-      "sha256": "1a11f1b902faa077ad673a853b4c29a76d43df91513380b967d605be1b18ddc3"
+      "size": 80037,
+      "sha256": "6c42250f98412a2fd899b63690bd7a0ad51729e134a41a00570bda486f7d8227"
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/txxx.py",
@@ -53635,8 +53620,8 @@
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/youtube/_base.py",
-      "size": 56851,
-      "sha256": "c2c8b6fc69ca1bcec64ba5c979c1fc328ac2f60f27482f9544ba03b7cc638f43"
+      "size": 58560,
+      "sha256": "faade653dcff1f5bbe9e98b904975d2396c4ffccb9c398507e60a3d3018a2f77"
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/youtube/_clip.py",
@@ -53670,8 +53655,8 @@
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/youtube/_video.py",
-      "size": 217601,
-      "sha256": "931a35812e051f630a748831b1dd2beb23c6efa6a50675056cb563b1d9486b9c"
+      "size": 219454,
+      "sha256": "d9ecf833bd681ebbfc1c4c7856fae0595bec2ed43804ce33e414475f43b8fe25"
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/youtube/jsc/__init__.py",
@@ -53715,8 +53700,8 @@
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/youtube/jsc/_builtin/vendor/_info.py",
-      "size": 1065,
-      "sha256": "3f35ac0bf2a9c1f84b994ba8ed5aab723485912ce2799f37cde4f2ed71d125ff"
+      "size": 1039,
+      "sha256": "5c7fe85b7a5f7c6478c358763ff754be6e0cbedcd02145f3adfc2e9ca839b57b"
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/youtube/jsc/_builtin/vendor/yt.solver.bun.lib.js",
@@ -53760,8 +53745,8 @@
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/youtube/pot/_builtin/memory_cache.py",
-      "size": 2496,
-      "sha256": "c254da09b79a9718c8caa040547987c4439683188a020bf98789c0b9eb21fc8c"
+      "size": 2478,
+      "sha256": "0806513bf3cb2b6233a96975fae1d6cf8b9ed30356ad8725c47e30fff497458a"
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/youtube/pot/_builtin/webpo_cachespec.py",
@@ -53770,8 +53755,8 @@
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/youtube/pot/_director.py",
-      "size": 20753,
-      "sha256": "fe9bc35279006dfaafe15aca253c51fb5a4406d87831d4bbc6014a0eb0a6f9f7"
+      "size": 20708,
+      "sha256": "e176943487fa79bd939b2bfa1c8da6bef723afe3a71c6e65515a697083dfeff4"
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/youtube/pot/_provider.py",
@@ -53805,8 +53790,8 @@
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/zan.py",
-      "size": 9449,
-      "sha256": "834ffa3acca6390fd2724da5a3780accdf2d55b98c918523a6b4642a9f658c80"
+      "size": 9440,
+      "sha256": "9ae96037893c8090a2e519da9f2463d47927f70061fd2ae5fd6db3a2f07d4212"
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/extractor/zapiks.py",
@@ -53880,28 +53865,28 @@
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/networking/_curlcffi.py",
-      "size": 14352,
-      "sha256": "8171a94f602817ce528f89b6a82c4ab5419bc1d1d835d3d66a9caf901b04bfc4"
+      "size": 15056,
+      "sha256": "ac07e03cc51d9d25f66414bf0507e08d375934ae17d4ce30728cf4dd4ef304c5"
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/networking/_helper.py",
-      "size": 10019,
-      "sha256": "f7c064184c9cbfbeb3c22bf41218004b30e602d1686599fbaa82fef1e0c60799"
+      "size": 9850,
+      "sha256": "1a699c40d65e04d770f1ffbe6d47f498801154eff5a354f0c10affd2b5f7f4ac"
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/networking/_requests.py",
-      "size": 15694,
-      "sha256": "4d734e0e218a8b39147a5088dd854dadce715f98cc036b5ec9f85d763f88d102"
+      "size": 15670,
+      "sha256": "c8f64b80f55330da83ac8dc4885420b8da92fed2607df23267164fc6fa727eef"
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/networking/_urllib.py",
-      "size": 17128,
-      "sha256": "3454ce495d524833d8d978b86b5437b8c390e89b31e5e153caf2d57c8df557de"
+      "size": 16165,
+      "sha256": "6828f5feb0d16caad726aa1d81c5d168ad9efb7ec8943b00fb547cf7f54b2376"
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/networking/_websockets.py",
-      "size": 7483,
-      "sha256": "a20334452187bbd143c99841f3b6c24d75abfc981d21e0a98774fa7dded3f0ac"
+      "size": 7957,
+      "sha256": "16385da9ac3ab564e3cba27bc0c39769685c9f6d49c8b5f3cce33343e992d7f1"
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/networking/common.py",
@@ -53990,8 +53975,8 @@
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/update.py",
-      "size": 25949,
-      "sha256": "a976de1515fe7ca80a3d436cfcfa6535a675fff277908e2b806f601a607294a6"
+      "size": 25571,
+      "sha256": "0dbbcff7ea6521c87a16a570faff14580e49f4d3cb192eb3026645a5894f05dc"
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/utils/__init__.py",
@@ -54015,8 +54000,8 @@
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/utils/_utils.py",
-      "size": 191898,
-      "sha256": "eb484788ceda731ec21193b85845ef0b035c8c1100a688149bd1856796ff0267"
+      "size": 192031,
+      "sha256": "c54d0c4992b1c9107fd753050d66e34f34f640adef91508fd4e9ea18632a1493"
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/utils/jslib/__init__.py",
@@ -54025,13 +54010,13 @@
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/utils/jslib/devalue.py",
-      "size": 5583,
-      "sha256": "52d710d48133b7a1d606307d67feab24c6f7cb6a45adb1d70cdbb5aebc571757"
+      "size": 9712,
+      "sha256": "19264ac714709b484503fd9882eb82b53251ddef975af41d4393bef927b5801e"
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/utils/networking.py",
       "size": 8651,
-      "sha256": "dbec87d317bfdd59e838ce8d41f8cb8803754d5a3a843e15e37f85f808d5f0a8"
+      "sha256": "87e2a378c1ba9659565b2a657b0e8195b60d65a9f17c70d51a7a924e416d1e56"
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/utils/progress.py",
@@ -54040,13 +54025,13 @@
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/utils/traversal.py",
-      "size": 18265,
-      "sha256": "eb813745c679ea2497e74448fc76ca74335fb6411330b05a10f5fbf75fdbef24"
+      "size": 18294,
+      "sha256": "9db3cdd07c4457bbf66a9c0f99cd573cd957b3b423925772d7aa4eeef1d7e165"
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/version.py",
       "size": 327,
-      "sha256": "faa7baab3312b712523006f1db3c24cfc0e017fef79060b700cc027b194f5194"
+      "sha256": "a1ba446695248491721b66cf3606218db666c7b50f5acca3d0d033f51733ea3e"
     },
     {
       "path": "local/runtime/python/Lib/site-packages/yt_dlp/webvtt.py",

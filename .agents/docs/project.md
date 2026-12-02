@@ -20,7 +20,8 @@ The repository includes portable CPython 3.11.9 Windows x64 and its pinned
 libraries, Firefox, GeckoDriver, Deno, FFmpeg/ffprobe and the installed provider.
 Normal users need no system Python, pip, Node, installer or setup command.
 The six Python modules and `requirements.txt` remain the source and dependency
-pin references; do not silently upgrade components or enable yt-dlp default extras.
+pin references. Update components on both platforms together and record each
+update in the commit message and manifest; do not enable yt-dlp default extras.
 
 Tools and Python site-packages stay at their existing `local/runtime/` paths.
 Provider source and upstream locks remain in `vendor/bgutil/`; the installed

@@ -17,8 +17,8 @@ installed by following README's Linux section, with the same pinned versions.
 
 This check is offline and ignores login. If bundled Python itself is missing,
 restore the complete download. For missing Git LFS binaries in a clone, explain
-`git lfs pull`. Do not install system Python, pip or packages, change pins, or
-create another download/browser workflow.
+`git lfs pull`. Pin or component updates follow AGENTS.md (both platforms
+together); do not create another download/browser workflow.
 
 ## Signing in
 

@@ -48,9 +48,19 @@ user opts into:
   a way around the configured channel. Ask the user to check Studio and reconcile
   it (see the upload skill).
 - Never store passwords in the source or in settings.
-- On Windows, dependencies already ship with the repo; do not install them or run
-  setup. On Linux, the ignored `local/runtime/linux/` and
-  `local/provider/server-linux/` are installed by the owner following README's
-  Linux section; keep the same pinned versions. When
-  a login is needed, explain that the user signs in themselves in the Firefox
+- On Windows, dependencies ship with the repo; on Linux they live in the ignored
+  `local/runtime/linux/` and `local/provider/server-linux/` (README's Linux
+  section).
+
+## Updating dependencies
+
+Updating pins and bundled components is normal development work and needs no
+extra permission, e.g. when YouTube changes break the pinned yt-dlp. Keep both
+platforms in step: change `requirements.txt`, the Linux runtime, and the Windows
+bundle files plus their `vendor/bundle-manifest.json` entries (sizes, SHA-256,
+package versions) together, so `status --check` stays green on both.
+
+## Login
+
+- When a login is needed, explain that the user signs in themselves in the Firefox
   window DUTY opens.
