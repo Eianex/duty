@@ -51,6 +51,26 @@ the repository to install the LFS upload hook. File rules alone do not install i
 Do not stage, commit, push or configure the user's Git automatically.
 Preserve third-party notices and source provenance; the bundle is not MIT-only.
 
+## Linux runtime
+
+`core.WINDOWS` selects the platform. Windows keeps the tracked bundle and its
+manifest check unchanged. On other systems `Config.tool()` resolves an ignored
+local runtime: `local/runtime/linux/venv` (CPython 3.11 with `requirements.txt`
+pins), `firefox/`, `geckodriver/` and `deno/` there, and FFmpeg/ffprobe from
+`local/runtime/linux/ffmpeg/` or `PATH`. `Config.provider_server()` points to
+`local/provider/server-linux`, a copy of `vendor/bgutil/server` with its own
+`npm ci` (the tracked provider holds Windows native `canvas` modules).
+`status --check` validates this runtime, the pins and the provider instead of
+the bundle manifest. `main.py` and `gui.py` re-run themselves with the venv
+interpreter, as they do with the bundled Python on Windows.
+
+Browser lifecycle on POSIX: the login Firefox runs in its own process group and
+closes with SIGTERM (its normal, profile-flushing shutdown); the bounded
+post-save shutdown holds a pidfd and sends SIGKILL, like TerminateProcess on
+Windows. Without `DISPLAY`/`WAYLAND_DISPLAY`, uploads force headless Firefox and
+login fails with an explanation, because the user must see the window.
+Setup steps live in README's Linux section.
+
 ## Desktop launcher
 
 Root `DUTY.exe` is built from `src/launcher.cs`, embeds `img/logo.ico`, and resolves

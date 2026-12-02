@@ -23,6 +23,11 @@ import tomllib
 import uuid
 
 ROOT = Path(__file__).resolve().parents[1]
+WINDOWS = os.name == "nt"
+# Windows uses the bundled, Git-tracked runtime. Other systems (Linux, including ARM64)
+# use an ignored local runtime under local/runtime/linux and system FFmpeg; see README.
+LINUX_TOOLS = {"python": "venv/bin/python", "firefox": "firefox/firefox",
+               "geckodriver": "geckodriver/geckodriver", "deno": "deno/deno"}
 LOCAL_NAMES = {"runtime", "permanent", "work", "downloads", "history", "logs", "cache", "dist", "provider"}
 DEFAULTS = {
     "upload": {"visibility": "public", "made_for_kids": False, "headless": False},
@@ -71,9 +76,25 @@ class Config:
         return base / relative
 
     def tool(self, name):
+        if not WINDOWS:
+            if name in {"ffmpeg", "ffprobe"}:
+                local = self.path("runtime", "linux", "ffmpeg", name)
+                found = shutil.which(name)
+                return local if local.is_file() or not found else Path(found)
+            return self.path("runtime", "linux", LINUX_TOOLS[name])
         filename = {"python": "python.exe", "firefox": "firefox.exe", "geckodriver": "geckodriver.exe",
                     "deno": "deno.exe", "ffmpeg": "ffmpeg.exe", "ffprobe": "ffprobe.exe"}[name]
         return self.path("runtime", "ffmpeg" if name == "ffprobe" else name, filename)
+
+    def provider_server(self):
+        # The tracked provider carries Windows native modules; Linux installs its own copy.
+        return self.path("provider", "server" if WINDOWS else "server-linux")
+
+    def runs_bundled_python(self):
+        python = self.tool("python")
+        if not WINDOWS:
+            return Path(sys.prefix).resolve() == python.parent.parent.resolve()
+        return Path(sys.executable).resolve() in {python.resolve(), python.with_name("pythonw.exe").resolve()}
 
     def prepare(self):
         for name in ("permanent/auth/generations", "work", "downloads", "history", "logs", "cache"):
@@ -239,7 +260,7 @@ def dependency_versions(config):
 
 
 def _provider_installed(config):
-    server = config.path("provider/server")
+    server = config.provider_server()
     manifest = config.path("vendor/bgutil/server/package.json")
     if not manifest.is_file() or not (server / "src/generate_once.ts").is_file():
         return False
@@ -253,6 +274,8 @@ def _provider_installed(config):
 def bundle_ready(config):
     """Check installed files and pins locally, independently of login and network."""
     missing = []
+    if not WINDOWS:
+        return _linux_ready(config)
     python = config.tool("python")
     if (os.name != "nt" or sys.implementation.name != "cpython"
             or sys.version_info[:3] != (3, 11, 9)
@@ -286,6 +309,22 @@ def bundle_ready(config):
         missing.append("bundled provider dependencies")
     return {"ok": not missing, "missing": missing,
             "message": "Bundled tools ready" if not missing else "Incomplete DUTY bundle; restore the complete download"}
+
+
+def _linux_ready(config):
+    """Linux has no bundle manifest: check the local runtime, pins and provider instead."""
+    missing = []
+    if sys.implementation.name != "cpython" or sys.version_info[:2] != (3, 11) or not config.runs_bundled_python():
+        missing.append("CPython 3.11 virtual environment at local/runtime/linux/venv")
+    for name in ("firefox", "geckodriver", "deno", "ffmpeg", "ffprobe"):
+        path = config.tool(name)
+        if not (path.is_file() and os.access(path, os.X_OK)):
+            missing.append(f"{name}: missing at {path}")
+    missing.extend(dependency_versions(config))
+    if not _provider_installed(config):
+        missing.append("provider dependencies in local/provider/server-linux")
+    return {"ok": not missing, "missing": missing,
+            "message": "Linux runtime ready" if not missing else "Incomplete Linux runtime; follow the Linux setup in README.md"}
 
 
 def seed_deno_cache(config):
@@ -325,9 +364,10 @@ def status(config, *, online=False, refresh=False):
         row = {"name": name, "state": state, "message": message, "checked_at": now()}
         checks.append(row)
         config.emit("health", **row)
+    absent = "Missing; restore the complete DUTY download" if WINDOWS else "Missing; follow the Linux setup in README.md"
     for name in ("python", "firefox", "geckodriver", "deno", "ffmpeg", "ffprobe"):
         path = config.tool(name)
-        report(name, "green" if path.is_file() else "red", "Installed" if path.is_file() else "Missing; restore the complete DUTY download")
+        report(name, "green" if path.is_file() else "red", "Installed" if path.is_file() else absent)
     missing = dependency_versions(config)
     report("dependencies", "red" if missing else "green", "; ".join(missing) if missing else "Pinned Python packages installed")
     try:
@@ -338,7 +378,7 @@ def status(config, *, online=False, refresh=False):
             from yt_dlp_plugins.extractor.getpot_bgutil_script import BgUtilScriptDenoPTP
         subprocess.run([str(config.tool("deno")), "run", "--no-lock", "--cached-only", "--node-modules-dir=manual",
                         "--allow-env", "--allow-read", "--allow-ffi",
-                        str(config.path("provider/server/src/generate_once.ts")), "--version"],
+                        str(config.provider_server() / "src/generate_once.ts"), "--version"],
                        check=True, capture_output=True, text=True, timeout=30,
                        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
         report("provider", "green", "yt-dlp, Deno and provider ready locally; no bot guarantee")

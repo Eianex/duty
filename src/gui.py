@@ -11,16 +11,20 @@ sys.pycache_prefix = str(ROOT / "local/cache/pycache")
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-python_name = (
-    "pythonw.exe"
-    if Path(sys.executable).name.lower() == "pythonw.exe"
-    else "python.exe"
-)
-portable = ROOT / "local/runtime/python" / python_name
+from src.core import WINDOWS, Config as _Config
+
+try:
+    _config = _Config()
+except Exception:  # main() reports invalid settings in a dialog.
+    _config = None
+portable = _config.tool("python") if _config else None
+if portable and WINDOWS and Path(sys.executable).name.lower() == "pythonw.exe":
+    portable = portable.with_name("pythonw.exe")
 if (
     __name__ == "__main__"
+    and portable
     and portable.is_file()
-    and Path(sys.executable).resolve() != portable.resolve()
+    and not _config.runs_bundled_python()
 ):
     import subprocess
 
@@ -55,6 +59,8 @@ except ImportError:
     raise SystemExit(
         "DUTY's bundled GUI dependency is missing. Restore the complete DUTY download, "
         "then open DUTY.exe."
+        if WINDOWS
+        else "PySide6 is missing; follow the Linux setup in README.md."
     )
 
 from src.core import (

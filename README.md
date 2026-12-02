@@ -66,6 +66,63 @@ first commit/push of the bundled files, so Git LFS can upload the binary objects
 
 </details>
 
+## Running on Linux (including ARM64)
+
+The bundled runtime is Windows x64 only. On Linux, DUTY uses the same pinned
+versions installed for your machine under `local/runtime/linux/` and
+`local/provider/server-linux/`. Both are ignored by Git, and the Windows bundle
+stays untouched. Tested on Ubuntu 24.04 aarch64 (Oracle Ampere A1).
+
+You need `git`, `curl`, `unzip`, `xz-utils`, Node.js 22 + npm,
+[uv](https://docs.astral.sh/uv/) and FFmpeg (`sudo apt install ffmpeg`). Then,
+from an empty folder:
+
+```bash
+# The Windows binaries in Git LFS aren't needed on Linux, so skip ~1.1 GB:
+GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/Eianex/duty.git
+cd duty
+
+ARCH=$(uname -m)   # aarch64 or x86_64
+L=local/runtime/linux; mkdir -p $L/geckodriver $L/deno
+curl -fL https://archive.mozilla.org/pub/firefox/releases/152.0.5/linux-$ARCH/en-US/firefox-152.0.5.tar.xz | tar -xJ -C $L
+curl -fL https://github.com/mozilla/geckodriver/releases/download/v0.37.1/geckodriver-v0.37.1-linux$([ $ARCH = aarch64 ] && echo -aarch64 || echo 64).tar.gz | tar -xz -C $L/geckodriver
+curl -fLo /tmp/deno.zip https://github.com/denoland/deno/releases/download/v2.8.3/deno-$ARCH-unknown-linux-gnu.zip && unzip -o /tmp/deno.zip -d $L/deno
+
+uv venv --python 3.11 $L/venv
+VIRTUAL_ENV=$PWD/$L/venv uv pip install -r requirements.txt
+
+cp -r vendor/bgutil/server local/provider/server-linux
+(cd local/provider/server-linux && npm ci --omit=dev)
+
+python3 src/main.py status --check   # should print: Linux runtime ready
+```
+
+Use `python3 src/main.py ...` for every command in this README. DUTY switches
+to its own environment on its own. Run the window with `python3 src/gui.py`.
+The window (PySide6) also needs Qt's system libraries on a minimal server:
+`sudo apt install libegl1 libgl1 libxkbcommon0 libxkbcommon-x11-0 libxcb-cursor0 libdbus-1-3`.
+
+- **Login** opens a normal Firefox window, so it needs a desktop session
+  (`DISPLAY`). On a server, run it inside a VNC desktop.
+- **Uploads** run Firefox headless automatically when there's no display.
+  Downloads and conversions don't need a display.
+- **Ubuntu 23.10+** restricts the user namespaces Firefox uses for its sandbox
+  (`unshare(CLONE_NEWPID): EPERM` in the log). DUTY still works. To restore
+  the full sandbox, add an AppArmor profile for DUTY's Firefox like
+  Ubuntu's own `/etc/apparmor.d/firefox`:
+
+  ```bash
+  F=$PWD/local/runtime/linux/firefox
+  sudo tee /etc/apparmor.d/duty-firefox >/dev/null <<EOF
+  abi <abi/4.0>,
+  include <tunables/global>
+  profile duty-firefox $F/{firefox,firefox-bin,glxtest,vaapitest} flags=(unconfined) {
+    userns,
+  }
+  EOF
+  sudo apparmor_parser -r /etc/apparmor.d/duty-firefox
+  ```
+
 ## Using the app
 
 The window has three tabs. Only one job runs at a time, and you can cancel it

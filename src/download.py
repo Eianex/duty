@@ -108,13 +108,13 @@ def finalize_file(source: Path, target: Path):
 def provider_options(config):
     root = config.path("vendor", "bgutil")
     for path in (config.tool("deno"), root / "plugin/yt_dlp_plugins/extractor/getpot_bgutil_script.py",
-                 config.path("provider/server/src/generate_once.ts"), config.path("provider/server/node_modules")):
+                 config.provider_server() / "src/generate_once.ts", config.provider_server() / "node_modules"):
         if not path.exists():
             raise FileNotFoundError(f"Missing provider dependency: {path}. Restore the complete DUTY download.")
     plugin = str(root / "plugin")
     if plugin not in sys.path:
         sys.path.insert(0, plugin)
-    return {"extractor_args": {"youtubepot-bgutilscript": {"server_home": [str(config.path("provider/server"))]},
+    return {"extractor_args": {"youtubepot-bgutilscript": {"server_home": [str(config.provider_server())]},
                                "youtubepot-bgutilhttp": {"disable": ["true"]}},
             "js_runtimes": {"deno": {"path": str(config.tool("deno"))}}}
 

@@ -12,7 +12,7 @@ sys.pycache_prefix = str(ROOT / "local/cache/pycache")
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from src.core import Config, History, Result, Cancelled, LoginRequired, error_code, now, operation_context, bundle_ready, status
+from src.core import WINDOWS, Config, History, Result, Cancelled, LoginRequired, error_code, now, operation_context, bundle_ready, status
 
 
 def parser():
@@ -101,14 +101,20 @@ def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     flags = {"--json", "--non-interactive"}
     args = parser().parse_args([x for x in argv if x in flags] + [x for x in argv if x not in flags])
-    portable = ROOT / "local/runtime/python/python.exe"
-    if portable.is_file() and Path(sys.executable).resolve() != portable.resolve():
+    try:
+        config, config_error = Config(), None
+    except Exception as exc:  # Reported below as JSON/text like any other failure.
+        config, config_error = None, exc
+    portable = config.tool("python") if config else None
+    if portable and portable.is_file() and not config.runs_bundled_python():
         import subprocess
         return subprocess.call([str(portable), str(Path(__file__).resolve()), *argv])
     try:
+        if config_error:
+            raise config_error
         if not portable.is_file():
-            raise FileNotFoundError("Bundled Python is missing; restore the complete DUTY download")
-        config = Config()
+            raise FileNotFoundError("Bundled Python is missing; restore the complete DUTY download" if WINDOWS
+                                    else "Python environment is missing; follow the Linux setup in README.md")
         config.non_interactive = args.non_interactive
         if args.command == "status" and args.check:
             payload = bundle_ready(config)

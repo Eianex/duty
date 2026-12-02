@@ -1,8 +1,11 @@
 """DUTY-managed Firefox sessions and saved authentication generations."""
 from __future__ import annotations
 
+import os
 import re
+import select
 import shutil
+import signal
 import sqlite3
 import subprocess
 import time
@@ -28,7 +31,11 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.firefox.options import Options
 from selenium_firefox.firefox import Firefox
 
-from .core import AuthenticationError, ChannelMismatch, LoginRequired, atomic_json, now, bind_channel, bound_channel
+from .core import WINDOWS, AuthenticationError, ChannelMismatch, LoginRequired, atomic_json, now, bind_channel, bound_channel
+
+
+def has_display():
+    return WINDOWS or bool(os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY"))
 
 
 class LoginWindow:
@@ -49,9 +56,14 @@ class LoginWindow:
             'user_pref("browser.tabs.warnOnClose", false);\n'
             'user_pref("browser.warnOnQuitShortcut", false);\n'
             'user_pref("signon.rememberSignons", false);\n', encoding="utf-8")
+        if not has_display():
+            raise AuthenticationError("Login needs a graphical display for DUTY's Firefox window; "
+                                      "run it on a desktop session or under a VNC display (see README.md)")
         self.process = subprocess.Popen([str(config.tool("firefox")), "-wait-for-browser", "-no-remote", "-profile",
                                          str(profile), "https://studio.youtube.com/"],
-                                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                                        # Own process group on POSIX so close() reaches every Firefox child.
+                                        start_new_session=not WINDOWS)
 
     def channel(self):
         if self.process.poll() is not None:
@@ -81,6 +93,17 @@ class LoginWindow:
 
     def close(self):
         if self.process.poll() is not None:
+            return
+        if not WINDOWS:
+            # SIGTERM is Firefox's normal shutdown on POSIX and flushes the profile.
+            try:
+                os.killpg(self.process.pid, signal.SIGTERM)
+            except ProcessLookupError:
+                pass
+            try:
+                self.process.wait(timeout=30)
+            except subprocess.TimeoutExpired as exc:
+                raise AuthenticationError("Close DUTY's login window so its session can be saved") from exc
             return
         user32 = ctypes.WinDLL("user32", use_last_error=True)
         callback_type = ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
@@ -149,6 +172,8 @@ class ManagedFirefox(Firefox):
 class BrowserSession:
     def __init__(self, config, profile, *, headless=False):
         self.config, self.profile = config, profile
+        # A server without a display can still upload; Firefox then runs headless.
+        headless = headless or not has_display()
         self.closed = False
         self.shutdown_warning = None
         self._close_deadline = None
@@ -216,13 +241,26 @@ class BrowserSession:
     def close_after_save(self, seconds=5):
         """Start a hard, session-scoped deadline before submitting Studio's Save."""
         self._close_deadline = time.monotonic() + seconds
+        pid = self.driver.capabilities.get("moz:processID")
+        if not WINDOWS:
+            # A pidfd identifies only this Firefox even if the PID number is reused.
+            try:
+                self._browser_handle = os.pidfd_open(pid) if pid else None
+            except OSError:
+                self._browser_handle = None
+            if self._browser_handle is None:
+                raise RuntimeError("Cannot establish the bounded shutdown for DUTY's Firefox process")
+            self._kernel = None
+            self._close_timer = threading.Timer(max(0, seconds - .5), self._stop_upload_browser)
+            self._close_timer.daemon = True
+            self._close_timer.start()
+            return
         kernel = ctypes.WinDLL("kernel32", use_last_error=True)
         kernel.OpenProcess.argtypes = [wintypes.DWORD, wintypes.BOOL, wintypes.DWORD]
         kernel.OpenProcess.restype = wintypes.HANDLE
         kernel.WaitForSingleObject.argtypes = [wintypes.HANDLE, wintypes.DWORD]
         kernel.TerminateProcess.argtypes = [wintypes.HANDLE, wintypes.UINT]
         kernel.CloseHandle.argtypes = [wintypes.HANDLE]
-        pid = self.driver.capabilities.get("moz:processID")
         self._browser_handle = kernel.OpenProcess(0x00100001, False, pid) if pid else None
         if not self._browser_handle:
             raise RuntimeError("Cannot establish the bounded shutdown for DUTY's Firefox process")
@@ -235,6 +273,17 @@ class BrowserSession:
     def _stop_upload_browser(self):
         # The process handle identifies only this session even if Windows reuses a PID.
         with self._shutdown_lock:
+            if self._browser_handle is None:
+                return
+            if not WINDOWS:
+                # A pidfd becomes readable once the process has exited.
+                if not select.select([self._browser_handle], [], [], 0)[0]:
+                    try:
+                        signal.pidfd_send_signal(self._browser_handle, signal.SIGKILL)
+                    except ProcessLookupError:
+                        return
+                    self.shutdown_warning = "Firefox required bounded shutdown; previous saved authentication retained"
+                return
             if self._browser_handle and self._kernel.WaitForSingleObject(self._browser_handle, 0) == 258:
                 self._kernel.TerminateProcess(self._browser_handle, 1)
                 self.shutdown_warning = "Firefox required bounded shutdown; previous saved authentication retained"
@@ -259,7 +308,10 @@ class BrowserSession:
             self._close_timer.cancel()
         with self._shutdown_lock:
             if self._browser_handle:
-                self._kernel.CloseHandle(self._browser_handle)
+                if WINDOWS:
+                    self._kernel.CloseHandle(self._browser_handle)
+                else:
+                    os.close(self._browser_handle)
                 self._browser_handle = None
         self.closed = True
         self.driver.command_executor.set_timeout(self.config.timeout("element"))

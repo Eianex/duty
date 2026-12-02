@@ -1,6 +1,6 @@
 # Working on DUTY
 
-DUTY is a standalone Windows Python app that downloads YouTube videos, uploads
+DUTY is a standalone Windows Python app (also runnable on Linux, including ARM64) that downloads YouTube videos, uploads
 videos to one channel and converts MP4s to MP3s. It has a PySide6 desktop window
 and a CLI, and both call the same code. Always work from the current code rather
 than older notes or the legacy tests.
@@ -48,6 +48,9 @@ user opts into:
   a way around the configured channel. Ask the user to check Studio and reconcile
   it (see the upload skill).
 - Never store passwords in the source or in settings.
-- Dependencies already ship with the repo; do not install them or run setup. When
+- On Windows, dependencies already ship with the repo; do not install them or run
+  setup. On Linux, the ignored `local/runtime/linux/` and
+  `local/provider/server-linux/` are installed by the owner following README's
+  Linux section; keep the same pinned versions. When
   a login is needed, explain that the user signs in themselves in the Firefox
   window DUTY opens.
