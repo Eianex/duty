@@ -302,13 +302,13 @@ def bundle_ready(config):
                 if size < 1024:
                     with path.open("rb") as stream:
                         pointer = stream.read(100).startswith(b"version https://git-lfs.github.com/spec/v1")
-                missing.append(relative + (": Git LFS pointer; run git lfs pull or get a complete download"
+                missing.append(relative + (": placeholder file; extract duty-windows-runtime.zip (GitHub Releases) into the DUTY folder"
                                            if pointer else ": unexpected size; restore this file"))
     missing.extend(dependency_versions(config))
     if not _provider_installed(config):
         missing.append("bundled provider dependencies")
     return {"ok": not missing, "missing": missing,
-            "message": "Bundled tools ready" if not missing else "Incomplete DUTY bundle; restore the complete download"}
+            "message": "Bundled tools ready" if not missing else "Incomplete DUTY bundle; extract duty-windows-runtime.zip (GitHub Releases) into the DUTY folder"}
 
 
 def _linux_ready(config):

@@ -19,7 +19,9 @@ For the details, read:
   `src/main.py`, and the desktop window lives in `src/gui.py`. Please don't add
   new modules or root-level wrapper scripts.
 - Bundled tools and dependencies live in `local/runtime/` and
-  `local/provider/server/` and are included in Git, with binaries in Git LFS.
+  `local/provider/server/`. They are not in Git: they ship as the
+  `duty-windows-runtime.zip` asset of a GitHub Release (no Git LFS, so public
+  clones cost no bandwidth quota).
   Private/generated data (logins, cookies, downloads, history, caches) lives
   elsewhere under `local/` and stays ignored. Preserve that separation.
 - `DUTY.exe` in the root is built from `src/launcher.cs`. The build steps are in

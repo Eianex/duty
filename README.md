@@ -30,19 +30,23 @@ GeckoDriver, FFmpeg, Deno and provider dependencies. You don't need to install
 Python, pip or any other tool, and there is no installation setup.
 Use Windows 10 or 11 x64 and extract the complete folder somewhere writable.
 
-1. Download the repository as a ZIP and extract it, or clone it with Git LFS:
+1. Download the code: **Code → Download ZIP** on GitHub (then extract it), or
+   clone it:
 
    ```bash
-   git lfs install
    git clone https://github.com/Eianex/duty.git
    ```
 
-   For an existing clone, run `git lfs pull` to get the bundled binary files.
+2. Download the bundled Windows tools,
+   [`duty-windows-runtime.zip`](https://github.com/Eianex/duty/releases/download/runtime-windows-2026-12-17-linux-arm64/duty-windows-runtime.zip) (about 540 MB, from
+   [this release](https://github.com/Eianex/duty/releases/tag/runtime-windows-2026-12-17-linux-arm64)), and extract it **into the DUTY folder**, the one
+   that contains `DUTY.exe`. Afterwards `local/runtime/` and
+   `local/provider/server/` must be inside that folder.
 
-2. Double-click **`DUTY.exe`**. It checks the bundled files locally and opens
+3. Double-click **`DUTY.exe`**. It checks the bundled files locally and opens
    the app. No terminal or installation window is needed.
 
-3. The first time you download or upload, DUTY opens Firefox and asks you to sign
+4. The first time you download or upload, DUTY opens Firefox and asks you to sign
    in to Google. Complete any verification prompts and select your channel.
    DUTY saves that session. Local MP4-to-MP3 conversion needs no login or internet.
 
@@ -54,15 +58,14 @@ separate from those bundled files.
 <details>
 <summary>If DUTY reports missing or incomplete files</summary>
 
-Restore the missing files from a complete DUTY download. A Git LFS pointer is a
-small placeholder, not the executable: run `git lfs pull` in a Git clone.
-There is no `setup` command or automatic installation fallback.
+Download [`duty-windows-runtime.zip`](https://github.com/Eianex/duty/releases/download/runtime-windows-2026-12-17-linux-arm64/duty-windows-runtime.zip) again and extract it into the
+DUTY folder, replacing existing files. There is no `setup` command or automatic
+installation fallback.
 
-For repository maintainers: enable **Include Git LFS objects in archives** in
-GitHub's repository settings before publishing ZIP downloads. Otherwise those
-downloads contain placeholders instead of the tools. Git LFS storage and
-download quotas apply. Run `git lfs install` inside this repository before your
-first commit/push of the bundled files, so Git LFS can upload the binary objects.
+For repository maintainers: the bundled tools are not stored in Git. They are
+published as the `duty-windows-runtime.zip` asset of a GitHub Release, and
+release downloads do not use Git LFS bandwidth. When the bundle changes, publish a
+new release with an updated ZIP and keep `vendor/bundle-manifest.json` in step.
 
 </details>
 
@@ -78,8 +81,8 @@ You need `git`, `curl`, `unzip`, `xz-utils`, Node.js 22 + npm,
 from an empty folder:
 
 ```bash
-# The Windows binaries in Git LFS aren't needed on Linux, so skip ~1.1 GB:
-GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/Eianex/duty.git
+# The Windows tools live in a release ZIP, not in Git, so the clone is small:
+git clone https://github.com/Eianex/duty.git
 cd duty
 
 ARCH=$(uname -m)   # aarch64 or x86_64

@@ -16,8 +16,8 @@ On Linux, use `python3 src/main.py ...` instead; a missing Linux runtime is
 installed by following README's Linux section, with the same pinned versions.
 
 This check is offline and ignores login. If bundled Python itself is missing,
-restore the complete download. For missing Git LFS binaries in a clone, explain
-`git lfs pull`. Pin or component updates follow AGENTS.md (both platforms
+explain downloading `duty-windows-runtime.zip` from the GitHub Releases page and
+extracting it into the DUTY folder. Pin or component updates follow AGENTS.md (both platforms
 together); do not create another download/browser workflow.
 
 ## Signing in
