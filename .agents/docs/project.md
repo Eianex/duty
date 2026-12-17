@@ -43,11 +43,11 @@ cache files. A local manifest fingerprint avoids repeat copying. No provider
 session/token cache, compiled code cache or installation archive is published.
 All generated data stays under ignored local folders.
 
-Bundled binaries use Git LFS. Clones require Git LFS and `git lfs pull` when
-objects are missing. The owner must enable GitHub's **Include Git LFS objects in
-archives** setting for working Download ZIP archives; LFS quotas apply.
-Before committing/pushing this bundle, the owner runs `git lfs install` inside
-the repository to install the LFS upload hook. File rules alone do not install it.
+Bundled binaries are not stored in Git (they used Git LFS until 2026-12-17, which
+spent the owner's LFS bandwidth on every public clone). They ship as the
+`duty-windows-runtime.zip` asset of a GitHub Release, extracted into the project
+root. To update the bundle, build a new ZIP of `local/runtime/` and
+`local/provider/server/` and publish a new release.
 Do not stage, commit, push or configure the user's Git automatically.
 Preserve third-party notices and source provenance; the bundle is not MIT-only.
 

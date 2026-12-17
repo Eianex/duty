@@ -1,15 +1,7 @@
-# Personal and generated data stay private. Only bundled tools are included.
+# Personal and generated data stay private. The bundled Windows tools
+# (local/runtime/, local/provider/server/) come from the release ZIP
+# duty-windows-runtime.zip and are not stored in Git.
 /local/*
-!/local/runtime/
-/local/runtime/*
-!/local/runtime/python/
-!/local/runtime/firefox/
-!/local/runtime/geckodriver/
-!/local/runtime/deno/
-!/local/runtime/ffmpeg/
-!/local/provider/
-/local/provider/*
-!/local/provider/server/
 
 # Incidental Python/editor files, including those within bundled packages.
 __pycache__/

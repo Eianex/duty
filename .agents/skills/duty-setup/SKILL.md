@@ -13,8 +13,8 @@ local/runtime/python/python.exe src/main.py --json status --check
 ```
 
 This check is offline and ignores login. If bundled Python itself is missing,
-restore the complete download. For missing Git LFS binaries in a clone, explain
-`git lfs pull`. Do not install system Python, pip or packages, change pins, or
+explain downloading `duty-windows-runtime.zip` from the GitHub Releases page and
+extracting it into the DUTY folder. Do not install system Python, pip or packages, change pins, or
 create another download/browser workflow.
 
 ## Signing in
